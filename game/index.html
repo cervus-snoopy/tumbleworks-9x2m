@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1280, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>TUMBLEWORKS — Gravity Yard</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #0d1120; overflow: hidden; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; color: #f2ead8; }
+  #app { position: relative; width: 1280px; height: 720px; margin: 0 auto; }
+  #yard { position: absolute; left: 0; top: 0; display: block; }
+  #topbar {
+    position: absolute; left: 0; top: 0; width: 1280px; height: 52px;
+    display: flex; align-items: center; gap: 18px; padding: 0 14px;
+    background: rgba(13, 17, 32, 0.96); border-bottom: 1px solid #2a3350; z-index: 3;
+  }
+  .logo { font-weight: 800; font-size: 22px; letter-spacing: 1px; color: #f2ead8; }
+  .tabs { display: flex; gap: 8px; margin-left: 40px; }
+  .tab {
+    min-width: 110px; height: 36px; border: 1px solid #2a3350; background: #1b2340;
+    color: #c8cede; font-weight: 700; font-size: 15px; cursor: pointer; border-radius: 3px;
+  }
+  .tab.active { background: #f2c230; color: #1b2340; border-color: #f2c230; }
+  .top-right { margin-left: auto; display: flex; gap: 8px; }
+  .mini {
+    height: 34px; padding: 0 12px; border: 1px solid #2a3350; background: #1b2340;
+    color: #c8cede; font-weight: 700; font-size: 13px; cursor: pointer; border-radius: 3px;
+  }
+  #hud {
+    position: absolute; left: 138px; top: 56px; width: 1130px; height: 28px;
+    display: flex; align-items: center; gap: 26px; z-index: 2; pointer-events: none;
+    font-weight: 700; font-size: 16px; text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+  .hud-item { white-space: nowrap; }
+  .hud-item.goal { margin-left: auto; color: #f2c230; font-size: 15px; }
+  .bar {
+    display: inline-block; width: 120px; height: 10px; background: #2a3350;
+    border-radius: 2px; vertical-align: middle; overflow: hidden;
+  }
+  #hud-joints-fill { display: block; height: 100%; width: 100%; background: #58d68d; }
+  #sidebar {
+    position: absolute; left: 0; top: 52px; width: 130px; height: 668px;
+    background: rgba(13, 17, 32, 0.94); border-right: 1px solid #2a3350;
+    padding: 8px 6px; z-index: 3; display: flex; flex-direction: column; gap: 4px;
+  }
+  .section { font-size: 11px; font-weight: 700; color: #9aa3b5; letter-spacing: 1px; margin: 6px 2px 2px; }
+  .palette { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .tool {
+    height: 54px; border: 1px solid #2a3350; background: #1b2340; color: #c8cede;
+    font-size: 11px; font-weight: 600; cursor: pointer; border-radius: 3px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  }
+  .tool .glyph { font-size: 18px; line-height: 1; }
+  .tool.active { background: #f2c230; color: #1b2340; border-color: #f2c230; }
+  .wide {
+    height: 30px; border: 1px solid #2a3350; background: #1b2340; color: #c8cede;
+    font-size: 12px; font-weight: 700; cursor: pointer; border-radius: 3px; margin-top: 4px;
+  }
+  .wide:hover, .tool:hover, .tab:hover, .mini:hover { border-color: #f2c230; }
+  #status {
+    margin-top: auto; font-size: 10px; color: #5d6b7d; line-height: 1.4;
+    word-break: break-all; max-height: 64px; overflow: hidden;
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="yard" width="1280" height="720"></canvas>
+</div>
+<script type="module" src="./src/boot.js"></script>
+</body>
+</html>
